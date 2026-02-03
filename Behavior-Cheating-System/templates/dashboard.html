@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cheating Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>📊 Trust Score Over Time</h2>
+
+<canvas id="chart" width="800" height="400"></canvas>
+
+<script>
+fetch("/dashboard-data")
+.then(res => res.json())
+.then(data => {
+    new Chart(document.getElementById("chart"), {
+        type: "line",
+        data: {
+            labels: data.time,
+            datasets: [{
+                label: "Trust Score",
+                data: data.trust,
+                borderWidth: 2,
+                fill: false
+            }]
+        },
+        options: {
+            scales: {
+                y: { min: 0, max: 1 }
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>
